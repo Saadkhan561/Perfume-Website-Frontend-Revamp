@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import RootProvider from "./providers/root-provider";
+import { Bounce, ToastContainer } from "react-toastify";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,8 +28,18 @@ export default function RootLayout({
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        cz-shortcut-listen="true"
+        suppressHydrationWarning={true}
       >
-        {children}
+        <RootProvider>
+          {children}
+          <ToastContainer
+            position="top-center"
+            transition={Bounce}
+            closeOnClick={true}
+            hideProgressBar={true}
+          />
+        </RootProvider>
       </body>
     </html>
   );
