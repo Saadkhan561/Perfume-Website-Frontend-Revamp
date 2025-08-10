@@ -1,11 +1,12 @@
 "use client";
 
+import logo from "@/../public/svg-icons/perfume-logo.svg";
 import Image from "next/image";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { FC, useEffect } from "react";
-import { MdKeyboardArrowLeft } from "react-icons/md";
-import { MdKeyboardArrowRight } from "react-icons/md";
-import logo from "@/../public/svg-icons/perfume-logo.svg";
+import { useEffect } from "react";
+import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
+import Login from "../_components/login";
+import SignUp from "../_components/sign-up";
 
 const RegisterView = () => {
   const router = useRouter();
@@ -14,8 +15,8 @@ const RegisterView = () => {
 
   const setQueryParam = (key: string, value: string) => {
     const params = new URLSearchParams(searchParams.toString());
-    params.set(key, value); // change or add param
-    router.push(`?${params.toString()}`); // use router.replace if you don't want history entry
+    params.set(key, value);
+    router.push(`?${params.toString()}`);
   };
 
   useEffect(() => {
@@ -64,56 +65,52 @@ const RegisterView = () => {
     setMetaTag("og:url", url, true);
   }, [searchParams]);
 
+  const param = searchParams.get("login");
+  console.log({ param });
+
   return (
-    <div className="flex justify-center items-center border-2 bg-black">
+    <div className="flex justify-center items-center min-h-screen">
       {/* MAIN DIV FOR FULL SCREEN */}
-      <div className="relative w-4/5 h-[640px] rounded-md p-4 shadow-2xl bg-slate-100 md:hidden">
-        <div className="flex">
+      <div className="relative w-4/5 h-[640px] rounded-md p-4 shadow-2xl bg-slate-100 ">
+        <div className="grid grid-cols-2 h-full">
           {/* LOGIN DIV */}
-          {/* <Login /> */}
+          <Login />
           {/* SIGNUP DIV */}
-          {/* <SignUp /> */}
+          <SignUp />
         </div>
         <div
-          className={
-            params.login === "true"
-              ? "absolute top-0 left-0 h-full z-10 w-1/2 rounded-md bg-gray-900 text-white translate-x-full duration-500 flex justify-center items-center text-xl "
-              : "absolute top-0 left-0 h-full z-10 w-1/2 rounded-md bg-gray-900 text-white translate-x-0 duration-500 flex justify-center items-center text-xl"
-          }
+          className={`register-div ${
+            param === "true" ? "translate-x-full" : "translate-x-0"
+          }`}
         >
-          {params.login !== "true" ? (
+          {param === "true" ? (
             <div className="flex flex-col gap-2 items-center">
               <Image src={logo} alt="Perfume logo" height={200} width={200} />
               <div
-                onClick={() => setQueryParam("register", "login")}
-                className="flex gap-2 flex-wrap cursor-pointer"
+                onClick={() => setQueryParam("login", "false")}
+                className="flex gap-2 flex-wrap cursor-pointer items-center"
               >
-                <div>Already have an account? Login</div>
                 <MdKeyboardArrowLeft />
+                <div>Don&#39;t have an account? Sign Up</div>
               </div>
             </div>
           ) : (
             <div className="flex flex-col gap-2 items-center">
-              <Image
-                src="/images/perfume-logo.svg"
-                alt="Perfume logo"
-                height={200}
-                width={200}
-              />
+              <Image src={logo} alt="Perfume logo" height={200} width={200} />
               <div
-                onClick={() => setQueryParam("register", "signup")}
-                className="flex gap-2 cursor-pointer"
+                onClick={() => setQueryParam("login", "true")}
+                className="flex gap-2 cursor-pointer items-center"
               >
+                <div>Already have an account? Login</div>
                 <MdKeyboardArrowRight />
-                <div>Don&#39;t have an account? Sign Up</div>
               </div>
             </div>
           )}
         </div>
       </div>
       {/* MAIN DIV FOR SMALL SCREEN */}
-      <div className="w-4/5 register_small_div:w-3/5 register_mini_div:w-4/5 h-[500px] rounded-md shadow-2xl bg-slate-100 register_full_div:hidden">
-        {params.login === "true" ? (
+      <div className="w-4/5 register_small_div:w-3/5 register_mini_div:w-4/5 h-[500px] rounded-md shadow-2xl bg-slate-100 md:hidden">
+        {param === "true" ? (
           /* LOGIN DIV */
           <div>{/* <Login /> */}</div>
         ) : (

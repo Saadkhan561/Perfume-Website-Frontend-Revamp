@@ -1,7 +1,3 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -55,7 +51,7 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: oklch(0.623 0.214 263.1);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -125,10 +121,14 @@
   }
 
   .screen {
-    @apply min-h-screen min-w-screen max-h-auto;
+    @apply min-h-screen min-w-screen overflow-x-hidden;
   }
 
   .full {
     @apply w-full h-full;
+  }
+
+  .register-div {
+    @apply absolute top-0 left-0 h-full z-10 w-1/2 rounded-md bg-gray-900 text-white transform transition-transform duration-500 flex justify-center items-center text-xl;
   }
 }

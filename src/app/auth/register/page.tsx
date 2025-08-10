@@ -1,8 +1,10 @@
-// app/register/page.tsx
-import React from "react";
+import { Suspense } from "react";
 import RegisterView from "./_views/register-view";
-import type { Metadata } from "next";
 
 export default function RegisterPage() {
-  return <RegisterView />;
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <RegisterView />;
+    </Suspense>
+  );
 }

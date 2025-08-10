@@ -23,8 +23,8 @@ const useUserStore = create<UserStoreInterface>()(
           },
         })),
     }),
-    { name: "current-user" }
-  )
+    { name: "current-user" },
+  ),
 );
 
 export default useUserStore;
