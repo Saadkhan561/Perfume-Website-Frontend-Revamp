@@ -1,3 +1,5 @@
+import { Value } from "react-phone-number-input";
+
 export interface InputFieldProps {
   label?: string;
   placeholder?: string;
@@ -10,6 +12,12 @@ export interface InputFieldProps {
   value?: string;
   required?: boolean;
   type?: string;
+}
+
+export interface PhoneNumberFieldProps
+  extends Omit<InputFieldProps, "onChange" | "value"> {
+  value: Value | undefined;
+  onChange: (value: Value | undefined) => void;
 }
 
 export interface PasswordFieldProps {

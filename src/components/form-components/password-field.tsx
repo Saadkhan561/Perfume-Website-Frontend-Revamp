@@ -1,8 +1,6 @@
 import { PasswordFieldProps } from "@/types/interfaces/common";
-import React, { FC, useState } from "react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
+import { FC, useState } from "react";
+import { IoMdEye, IoMdEyeOff } from "react-icons/io";
 
 const PasswordField: FC<PasswordFieldProps> = ({
   label,
@@ -19,7 +17,7 @@ const PasswordField: FC<PasswordFieldProps> = ({
   const [showPassword, setShowPassword] = useState<boolean>(false);
 
   return (
-    <div className="w-full">
+    <div className="w-full space-y-1">
       {label && (
         <label
           htmlFor={id || name}
@@ -29,25 +27,22 @@ const PasswordField: FC<PasswordFieldProps> = ({
           {required && <span className="text-red-500">*</span>}
         </label>
       )}
-      <div className="relative">
-        <Input
+      <div className="flex items-center gap-2 border rounded-md px-3 py-1 focus-within:border-primary focus-within:ring-ring/50 duration-100 text-sm">
+        <input
           type={showPassword ? "text" : "password"}
           placeholder={placeholder}
           name={name}
           id={id}
           value={value}
-          className={error ? "border-red-500 pr-12" : "pr-12"}
+          className="flex-1 focus:outline-none"
           {...rest}
         />
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
-          onClick={() => setShowPassword((prev) => !prev)}
+        <span
+          onClick={() => setShowPassword(!showPassword)}
+          className="cursor-pointer"
         >
-          {showPassword ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
-        </Button>
+          {showPassword ? <IoMdEyeOff /> : <IoMdEye />}
+        </span>
       </div>
       {error && helperText && (
         <p className="mt-1 text-xs text-red-500">{helperText}</p>

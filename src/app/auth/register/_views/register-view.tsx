@@ -14,9 +14,13 @@ const RegisterView = () => {
   const params = useParams();
 
   const setQueryParam = (key: string, value: string) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set(key, value);
-    router.push(`?${params.toString()}`);
+    if ([...searchParams].length === 1) {
+      router.push(window.location.pathname);
+    } else {
+      const params = new URLSearchParams(searchParams.toString());
+      params.set(key, value);
+      router.push(`?${params.toString()}`);
+    }
   };
 
   useEffect(() => {
@@ -40,7 +44,7 @@ const RegisterView = () => {
     // Utility to set or update a meta tag
     const setMetaTag = (name: string, content: string, isProperty = false) => {
       let meta = document.querySelector(
-        isProperty ? `meta[property="${name}"]` : `meta[name="${name}"]`
+        isProperty ? `meta[property="${name}"]` : `meta[name="${name}"]`,
       ) as HTMLMetaElement;
 
       if (!meta) {
@@ -87,7 +91,7 @@ const RegisterView = () => {
             <div className="flex flex-col gap-2 items-center">
               <Image src={logo} alt="Perfume logo" height={200} width={200} />
               <div
-                onClick={() => setQueryParam("login", "false")}
+                onClick={() => setQueryParam("login", "")}
                 className="flex gap-2 flex-wrap cursor-pointer items-center"
               >
                 <MdKeyboardArrowLeft />

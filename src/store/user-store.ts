@@ -16,15 +16,15 @@ const useUserStore = create<UserStoreInterface>()(
           currentUser: state.currentUser && {
             ...state.currentUser,
             user: {
-              ...state.currentUser?.user,
+              ...state.currentUser.user,
               address: addressObj.address,
               city: addressObj.city,
             },
           },
         })),
     }),
-    { name: "current-user" },
-  ),
+    { name: "current-user" }
+  )
 );
 
 export default useUserStore;

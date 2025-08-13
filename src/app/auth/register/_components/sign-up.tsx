@@ -1,155 +1,94 @@
+import { SignupInitialValues } from "@/form-initial-values/auth";
+import { useFormik } from "formik";
 import React from "react";
+import { signupSchema } from "../_schema/sign-up.schema";
+import InputField from "@/components/form-components/input-field";
+import PasswordField from "@/components/form-components/password-field";
+import PhoneNumberField from "@/components/form-components/ph-no-input";
+import { Button } from "@/components/ui/button";
+import { useSignup } from "../_mutations/sign-up.mutation";
+import { useRouter } from "next/navigation";
 
 const SignUp = () => {
+  // signp mutation
+  const { mutate, isPending } = useSignup();
+
+  const router = useRouter();
+
+  const formik = useFormik({
+    initialValues: SignupInitialValues,
+    validationSchema: signupSchema,
+    onSubmit: (values) => {
+      console.log("Signup values:", values);
+      mutate(values, {
+        onSuccess() {
+          formik.resetForm();
+          router.push("/auth/register?login=true");
+        },
+      });
+    },
+  });
+
   return (
-    <div className="flex flex-col items-center justify-center w-1/2 register_small_div:w-full">
+    <div className="flex flex-col items-center justify-center w-1/2 md:w-full">
       <div className="text-3xl font-semibold register_mini_div:text-2xl">
         Sign Up
       </div>
-      {/* <form
-        onSubmit={handleSubmit(onSubmit)}
-        className={`w-4/5 pt-5 flex flex-col ${
-          Object.keys(errors).length !== 0 ? "gap-3" : "gap-5"
-        }`}
-      >
-        <div className="flex flex-col gap-2">
-          <label
-            className="text-sm  register_mini_div:text-xs  text-slate-500"
-            htmlFor="first_name"
-          >
-            Enter first name
-          </label>
-          <div className="flex gap-1 items-center border-b border-b-slate-300">
-            <input
-              className="input_field"
-              type="text"
-              id="first_name"
-              {...register("first_name")}
-            />
-            <User className="h-4 w-4 text-gray-400" />
-          </div>
-          {errors.first_name && (
-            <p className="text-red-500 text-xs">{errors.first_name.message}</p>
-          )}
-        </div>
-        <div className="flex flex-col gap-2">
-          <label
-            className="text-sm  register_mini_div:text-xs  text-slate-500"
-            htmlFor="last_name"
-          >
-            Enter last name
-          </label>
-          <div className="flex gap-1 items-center border-b border-b-slate-300">
-            <input
-              className="input_field"
-              type="text"
-              id="last_name"
-              {...register("last_name")}
-            />
-            <User className="h-4 w-4 text-gray-400" />
-          </div>
-          {errors.last_name && (
-            <p className="text-red-500 text-xs">{errors.last_name.message}</p>
-          )}
-        </div>
-        <div className="flex flex-col gap-2">
-          <label
-            className="text-sm  register_mini_div:text-xs text-slate-500"
-            htmlFor="email"
-          >
-            Enter your email
-          </label>
-          <div className="flex gap-1 items-center border-b border-b-slate-300">
-            <input
-              className="input_field"
-              type="email"
-              id="email"
-              {...register("email")}
-            />
-            <Mail className="h-4 w-4 text-gray-400" />
-          </div>
-          {errors.email && (
-            <p className="text-red-500 text-xs">{errors.email.message}</p>
-          )}
-        </div>
-        <div className="flex flex-col gap-2">
-          <label
-            className="text-sm  register_mini_div:text-xs text-slate-500"
-            htmlFor="password"
-          >
-            Enter your password
-          </label>
-          <div className="flex gap-1 items-center border-b border-b-slate-300">
-            {passHidden ? (
-              <input
-                className="input_field"
-                type="password"
-                id="password"
-                {...register("password")}
-              />
-            ) : (
-              <input
-                className="input_field"
-                type="text"
-                id="password"
-                {...register("password")}
-              />
-            )}
-            {passHidden ? (
-              <Eye
-                className="h-4 w-4 text-gray-400 cursor-pointer"
-                onClick={() => setPassHidden(!passHidden)}
-              />
-            ) : (
-              <EyeOff
-                className="h-4 w-4 text-gray-400 cursor-pointer"
-                onClick={() => setPassHidden(!passHidden)}
-              />
-            )}
-          </div>
-          {errors.password && (
-            <p className="text-red-500 text-xs">{errors.password.message}</p>
-          )}
-        </div>
-        <div className="flex flex-col gap-2">
-          <label
-            className="text-sm  register_mini_div:text-xs text-slate-500"
-            htmlFor="ph_no"
-          >
-            Enter Phone No.
-          </label>
-          <div className="flex gap-1 items-center border-b border-b-slate-300">
-            <input
-              className="input_field"
-              type="number"
-              id="ph_no"
-              {...register("phone")}
-              onChange={(e) => e.preventDefault()}
-            />
-            <Phone className="h-4 w-4 text-gray-400" />
-          </div>
-          {errors.phone && (
-            <p className="text-red-500 text-xs">{errors.phone.message}</p>
-          )}
-        </div>
+      <form onSubmit={formik.handleSubmit} className="space-y-4 w-4/5 pt-5">
+        <InputField
+          label="First Name"
+          placeholder="Enter first name"
+          id="first_name"
+          required
+          {...formik.getFieldProps("first_name")}
+          error={formik.touched.first_name && Boolean(formik.errors.first_name)}
+          helperText={formik.touched.first_name ? formik.errors.first_name : ""}
+        />
+        <InputField
+          label="Last Name"
+          placeholder="Enter last name"
+          id="last_name"
+          required
+          {...formik.getFieldProps("last_name")}
+          error={formik.touched.last_name && Boolean(formik.errors.last_name)}
+          helperText={formik.touched.last_name ? formik.errors.last_name : ""}
+        />
+        <InputField
+          label="Email"
+          placeholder="Enter your email"
+          id="email"
+          required
+          {...formik.getFieldProps("email")}
+          error={formik.touched.email && Boolean(formik.errors.email)}
+          helperText={formik.touched.email ? formik.errors.email : ""}
+        />
+        <PasswordField
+          label="Password"
+          placeholder="Enter your password"
+          id="password"
+          required
+          {...formik.getFieldProps("password")}
+          error={formik.touched.password && Boolean(formik.errors.password)}
+          helperText={formik.touched.password ? formik.errors.password : ""}
+        />
+        <PhoneNumberField
+          label="Phone Number"
+          placeholder="Enter your phone number"
+          id="phone"
+          name="phone"
+          required
+          // {...formik.getFieldProps("phone")}
+          value={formik.values.phone}
+          onChange={(value) => formik.setFieldValue("phone", value)}
+          error={formik.touched.phone && Boolean(formik.errors.phone)}
+          helperText={formik.touched.phone ? formik.errors.phone : ""}
+        />
         <div className="text-end">
-          <button
-            className=" bg-gray-900 w-40 text-white p-1 px-2 rounded-md"
-            type="submit"
-            disabled={isSignupPending}
-          >
-            {isSignupPending ? (
-              <MoonLoader
-                className="w-full text-center"
-                size={15}
-                color="white"
-              />
-            ) : (
-              "Submit"
-            )}
-          </button>
+          <Button type="submit" disabled={isPending}>
+            Submit
+          </Button>
         </div>
-      </form> */}
+      </form>
       <div className="text-sm mt-4">
         <p>
           Already have an account?{" "}

@@ -11,12 +11,6 @@ export interface User {
   city: string;
 }
 
-export interface LoginResponse {
-  token: string;
-  user: User;
-  message: string;
-}
-
 export interface UserAddress {
   address: string;
   city: string;

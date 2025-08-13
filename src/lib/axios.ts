@@ -10,7 +10,7 @@ const axiosInstance = axios.create({
 axiosInstance.interceptors.request.use(
   (config) => {
     const { currentUser } = useUserStore.getState();
-    const token = currentUser?.token || null;
+    const token = currentUser || null;
     if (token) {
       config.headers["Authorization"] = `Bearer ${token}`;
     }
@@ -18,7 +18,7 @@ axiosInstance.interceptors.request.use(
   },
   (error) => {
     return Promise.reject(error);
-  },
+  }
 );
 
 export default axiosInstance;

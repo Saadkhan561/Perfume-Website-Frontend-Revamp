@@ -29,7 +29,6 @@ const InputField: FC<InputFieldProps> = ({
         id={id || name}
         placeholder={placeholder}
         value={value}
-        className={error ? "border-red-500 focus-visible:ring-red-500" : ""}
         {...rest}
       />
       {error && helperText && (
